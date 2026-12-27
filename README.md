@@ -5,9 +5,59 @@
 
 **Student ID:** 22446709
 
+**GitHub Repository:** https://github.com/Mickey-flex/dcit201-assignment2-php-22446709.git
+
+## How to Run Each Question
+Each question is stored in its own folder. To run a question:
+
+1. Open the corresponding question folder in PhpStorm.
+2. Open its `index.php` file.
+3. Click the green Run arrow at the top-right corner of PhpStorm.
+4. Select `index.php` if PhpStorm asks which configuration to run.
+5. View the program output in the Run window at the bottom of PhpStorm.
+
+Repeat these steps for each question.
 
 
 ### Question 1 – Encapsulation
+
+**Program Output**
+
+```text
+STUDENT RECORD
+==============
+Student ID: 22446709
+Student Name: Michael Gyamena
+
+ADDING SCORES
+=============
+MATH 121: bool(true)
+STAT 221: bool(true)
+DCIT 201: bool(true)
+
+Invalid score (105): bool(false)
+Duplicate course: bool(false)
+Invalid course code: bool(false)
+
+COURSE RESULTS
+==============
+MATH 121: 85.5 - Grade: A
+STAT 221: 76 - Grade: B+
+DCIT 201: 68.5 - Grade: C+
+Missing course grade: N/A
+
+SUMMARY
+=======
+Number of courses: 3
+Average score: 76.67
+Updated name: Michael K. Gyamena
+
+Testing empty name:
+Caught exception: Name cannot be empty
+
+Testing invalid student ID:
+Caught exception: Student ID must be 8 characters long
+```
 
 **Difference between `private` and `readonly`:**
 
@@ -22,6 +72,41 @@ The `$scores` property is private to prevent external code from accessing or mod
 
 
 ### Question 2 – Inheritance
+
+**Program Output**
+
+```text
+CAMPUS SHOP PRODUCTS
+===================
+
+PRODUCT SUMMARIES
+-----------------
+Jasmine Rice 5kg (FD-001) - GHS 120.00 - Expiry Date: 2025-10-15
+Gari (FD-002) - GHS 25.00 - Expiry Date: 2035-06-20
+HP Laptop (EL-001) - GHS 4,500.00 - Warranty: 24 months
+Samsung Galaxy (SP-001) - GHS 3,000.00 - Warranty: 12 months - Storage: 256GB
+
+FOOD EXPIRY CHECK
+-----------------
+Jasmine Rice expired: Yes
+Gari expired: No
+
+SMARTPHONE DISCOUNT
+-------------------
+Before discount:
+Samsung Galaxy (SP-001) - GHS 3,000.00 - Warranty: 12 months - Storage: 256GB
+After 10% discount:
+Samsung Galaxy (SP-001) - GHS 2,700.00 - Warranty: 12 months - Storage: 256GB
+
+INHERITANCE CHECK
+-----------------
+Is SmartPhone a Product? bool(true)
+Is SmartPhone an ElectronicItem? bool(true)
+SmartPhone parent class: ElectronicItem
+
+Process finished with exit code 0
+```
+
 
 **1. Why can SmartPhone use `$this->name` but not `$this->sku`?**
 
@@ -57,6 +142,29 @@ The error occurred because `getSku()` was declared as a `final` public method in
 
 ### Question 3 – Polymorphism
 
+
+**Program Output**
+
+```text id="n3g5kd"
+ONLINE CHECKOUT
+===============
+
+Amount: GHS 200.00 | Method: MTN Mobile Money | Fee: GHS 2.00 | Total: GHS 202.00
+Amount: GHS 200.00 | Method: Card ending in 5678 | Fee: GHS 5.00 | Total: GHS 205.00
+Amount: GHS 200.00 | Method: Cash | Fee: GHS 0.00 | Total: GHS 200.00
+Amount: GHS 200.00 | Method: Bank Transfer (GCB Bank) | Fee: GHS 3.50 | Total: GHS 203.50
+
+TOTAL PAYMENT FEES
+------------------
+GHS 10.50
+
+INVALID MOBILE MONEY TEST
+-------------------------
+Error: Phone number must be 10 digits starting with 0
+
+Process finished with exit code 0
+```
+
 **1. How does `checkout()` give a different result for each object although its code never changes?**
 
 The `checkout()` function accepts any object that implements the `PaymentMethod` interface. Each payment class has its own implementation of the `getName()` and `getFee()` methods.
@@ -72,3 +180,61 @@ I would create a new class called `GiftVoucher` that implements the `PaymentMeth
 **3. What would you not need to change?**
 
 I would not need to change the existing `checkout()` function or the other payment classes. The new `GiftVoucher` class would work with the checkout function as long as it implements the required interface methods.
+
+
+### Question 4 – Abstraction
+
+**Program Output**
+
+```text
+CSV REPORT
+==========
+Student,Mathematics,English,Science
+"Kojo","85","78","90"
+"Ama","92","88","84"
+"Kofi","75","80","79"
+Total records: 3
+Generated on 2026-12-27
+
+MARKDOWN REPORT
+===============
+# Laboratory Student Scores
+
+| Student | Mathematics | English | Science |
+| --- | --- | --- | --- |
+| Kojo | 85 | 78 | 90 |
+| Ama | 92 | 88 | 84 |
+| Kofi | 75 | 80 | 79 |
+Total records: 3
+Generated on 2026-12-27
+
+SAVING REPORTS
+==============
+CSV file saved to: q4-abstraction/output/lab_scores.csv
+Markdown file saved to: q4-abstraction/output/lab_scores.md
+
+ABSTRACT CLASS TEST
+===================
+Caught error: Cannot instantiate abstract class ReportExporter
+
+Process finished with exit code 0
+```
+
+**1. Why is `export()` final while `formatHeader()` and `formatRow()` are abstract?**
+
+The `export()` method is declared final to prevent child classes from overriding the main export process. This ensures that every exporter follows the same steps when generating a report, including formatting the header, processing the records and generating the output.
+
+On the other hand, `formatHeader()` and `formatRow()` are abstract because different exporters need to format their reports differently. For example, CsvExporter formats records as comma-separated values, while MarkdownExporter formats them as a Markdown table. The child classes must provide their own implementations of these methods.
+
+**2. Compare the roles of the interface, abstract class and trait in your solution.**
+
+- **Interface (`Exportable`):** Defines the `export()` method that every class implementing it must provide. It establishes a common requirement for exportable classes.
+
+- **Abstract class (`ReportExporter`):** Provides shared functionality for the exporters. It implements the common export process, handles saving reports and declares abstract formatting methods that child classes must implement. It cannot be instantiated directly.
+
+- **Trait (`Timestampable`):** Provides the reusable `getTimestamp()` method. It allows the `ReportExporter` class to include the report generation date and time without having to write that method again.
+
+
+## AI Tool Usage Statement
+
+I did use an AI tool. I used it to help me understand how to write the syntax of a README and also to correct errors that i made and had difficulties locating it.
