@@ -1,0 +1,26 @@
+<?php
+
+declare(strict_types=1);
+
+// NAME: MICHAEL GYAMENA
+// STUDENT ID: 22446709
+// QUESTION 3: POLYMORPHISM
+
+require_once 'PaymentMethod.php';
+class BankTransfer implements PaymentMethod
+{
+    public function __construct(
+        private string $bankName
+    ) {
+    }
+
+    public function getName(): string
+    {
+        return "Bank Transfer (" . $this->bankName . ")";
+    }
+
+    public function getFee(float $amount): float
+    {
+        return 3.50;
+    }
+}
